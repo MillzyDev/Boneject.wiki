@@ -1,6 +1,6 @@
 # Boneject Wiki
 
-Boneject is a mod/library for BONELAB that creates and wraps an implementation of Ninject, a .NET Dependency Injector, in a way that works with the game.
+Boneject is a mod/library for BONELAB that creates and wraps an implementation of [Ninject](https://github.com/ninject/Ninject), a .NET Dependency Injector, in a way that works with the game.
 
 Boneject manages the creation of scene-based Ninject Kernels, where it exposes components, that are commonly used/required by other mods, in the scene. These exposed components can then be injected into services and dependencies that mods create and load themselves. Boneject also provides methods for loading custom modules into pre-specified contexts, and exposing MonoBehaviours that are not exposed to the Ninject Kernel by default. Furthermore, Boneject also provides a series of adapters, that allow you to use different dependencies that serve the same purpose as a single type.
 
