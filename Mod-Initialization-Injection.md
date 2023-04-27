@@ -47,7 +47,7 @@ To tell Boneject to construct your dependency, you need to register it in the `M
 using Boneject.MelonLoader;
 using MelonLoader
 
-class Mod : MelonMod // (you can also use InjectableMelonMod, nothing should break)
+public class Mod : MelonMod // (you can also use InjectableMelonMod, nothing should break)
 {
     public override void OnInitializeMelon()
     {
@@ -59,3 +59,4 @@ class Mod : MelonMod // (you can also use InjectableMelonMod, nothing should bre
         return mod.Info.Name;
     }
 }
+```
