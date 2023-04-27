@@ -45,9 +45,11 @@ public object? ConstructModName(InjectableMelonMod mod)
 To tell Boneject to construct your dependency, you need to register it in the `ModInitInjector`, I recommend doing this in your initialization method, but nothing should break if you do it in the early initialization stage, so you can do it then if you wish.
 ```csharp
 using Boneject.MelonLoader;
-using MelonLoader
+using MelonLoader;
 
-public class Mod : MelonMod // (you can also use InjectableMelonMod, nothing should break)
+namespace MyMod; // C# 10.0+
+
+class Mod : MelonMod // (you can also use InjectableMelonMod, nothing should break)
 {
     public override void OnInitializeMelon()
     {
