@@ -17,4 +17,4 @@ Boneject is heavily based on and inspired by [SiraUtil](https://github.com/Auros
 For information on creating and using bindings with Boneject: See the [Creating Bindings Page](https://github.com/MillzyDev/Boneject/wiki/Creating-Bindings)
 
 ## Utilising Mod Init Injection
-For information about the Mod Init Injection system: See the [Page]()
+For information about the Mod Init Injection system: See the [Mod Initialization Injection Page](https://github.com/MillzyDev/Boneject/wiki/Mod-Initialization-Injection)
