@@ -58,6 +58,21 @@ To register a module with the Bonejector: you use the `Load<T>(Context, ...)` me
 ```csharp
 bonejector.Load<MyModule>(Context.Player);
 ```
+I mentioned that you need to specify arguments for your module when constructing it, you also do that with the `Load<T>()` method, its as simple as just adding it as a parameter when calling the method.
+```csharp
+bonejector.Load<MyModule>(Context.Player, "A super cool argument");
+```
+
+The context that you add here will affect where your module will get loaded. 
+Sometimes you may want to have your module be loaded in multiple places. `Context` can be treated like flags, so you can specify multiple locations like so:
+```csharp
+bonejector.Load<MyModule>(Context.Player | Context.Loading), "A super cool argument");
+```
+
+## The App Context
+The app context is loaded at `OnLateInitializeMelon` or equivalent. By default, no dependencies are exposed here. The App Context is used for creating a "base kernel". Dependencies that are bound in the app context will be available in all subsequent contexts.
+
+-----
 
 ## Getting the Bonejector using Mod Init Injection
 ```csharp
