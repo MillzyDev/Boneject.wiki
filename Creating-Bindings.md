@@ -9,7 +9,7 @@ Both Ninject and Boneject provide ways of binding services and dependencies.
 # Scopes
 ## Ninject
 
-### TransientScope (Default)
+### Transient Scope (Default)
 A new instance of your service will be created for every class that requests it.
 
 ### Singleton Scope
