@@ -10,3 +10,6 @@ In short: Boneject can make mod development easier, and improves the developer e
 
 ## SiraUtil
 Boneject is heavily based on and inspired by [SiraUtil](https://github.com/Auros/SiraUtil), a Beat Saber mod/library, created by [Auros](https://github.com/Auros), that wraps the base game's Zenject implementation, for the convenience of other mods. This project would not exist if it were not for SiraUtil; [Go show Auros some love!](https://ko-fi.com/auros)
+
+# Where To Start
+For information on creating and using bindings with Boneject: See the [Creating Bindings Page]()
