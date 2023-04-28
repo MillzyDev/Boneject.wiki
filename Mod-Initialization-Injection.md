@@ -35,11 +35,19 @@ class Mod : InjectableMelonMod
 If the dependency requested does not exist, it will be injected as null.
 
 # Adding Your Own Dependencies
-In order to add your own dependency, you need to create a method to construct said dependency. This method takes one argument, being the `InjectableMelonMod` instance that the dependency you are constructing will be injected to. For this example, we will create a method that "constructs" the mod's name.
+In order to add your own dependency, you need to create a method to construct said dependency. This method has 3 parameters:
+1. `object? previous` - This will be the previous return value of this method for the specific mod it is constructing. This will be `null` if it has not been invoked previously for the mod it is constructing for.
+2. `ParameterInfo parameter` - The parameter that your constructed dependency will be injected into.
+3. `MelonInfoAttribute` info - The mod info for the mod you are constructing for.
+
+For this example, we will create a method that "constructs" the mod's name.
 ```csharp
-public object? ConstructModName(InjectableMelonMod mod)
+public object? ConstructModName(object? previous, ParameterInfo _, MelonInfoAttribute info)
 {
-    return mod.Info.Name;
+    if (previous is not null)
+        return previous;
+
+    return info.Name;
 }
 ```
 To tell Boneject to construct your dependency, you need to register it in the `ModInitInjector`, I recommend doing this in your initialization method, but nothing should break if you do it in the early initialization stage, so you can do it then if you wish.
@@ -53,7 +61,7 @@ class Mod : MelonMod // (you can also use InjectableMelonMod, nothing should bre
 {
     public override void OnInitializeMelon()
     {
-        ModInitInjector.AddInjector(ConstructModName);
+        ModInitInjector.AddInjector(typeof(string), ConstructModName);
     }
 
     public object? ConstructModName(InjectableMelonMod mod)
