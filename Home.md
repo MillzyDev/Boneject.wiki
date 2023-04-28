@@ -20,7 +20,7 @@ If you would like to learn how to use Boneject's "Mod Init Injection" system or 
 
 If you would like to learn how to use Boneject's Module loading or binding system or are curious about how it works: Read the [Creating Bindings](#creating-bindings) section.
 
-For a list of frequently asked questions about Boneject, read the [FAQ]().
+For a list of frequently asked questions about Boneject, read the [FAQ](https://github.com/MillzyDev/Boneject/wiki/FAQ).
 
 ## Dependency Injection
 For information regarding general dependency injection, the theory behind it and the advantages of using it: See the [Dependency Injection Overview Page]()
