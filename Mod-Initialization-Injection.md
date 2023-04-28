@@ -1,5 +1,8 @@
 Sometimes, you may need dependencies when your mod is initialised. Boneject has you covered! By changing your main Mod class/entrypoint to inherit from `InjectableMelonMod` (`Boneject.MelonLoader.InjectableMelonMod`) instead of `MelonMod`, you can have dependencies constructed and injected into your Initialization method for your mod!
 
+## BSIPA
+Boneject's Mod Initialization Injection system is inspired by and based off of [BSIPA](https://github.com/nike4613/BeatSaber-IPA-Reloaded)'s similar system. [Go show some love to danike](https://github.com/nike4613/BeatSaber-IPA-Reloaded)!
+
 # Using InjectableMelonMod
 Boneject defines a small implementation of the default `MelonMod` class, and replaces the `OnInitializeMelon` method. The origial method is not accessible by the implementation of `InjectableMelonMod`. So how do you initialize your mod then? Instead of overriding `OnInitializeMelon`, create a public method and mark it with the `OnInitialize` attribute (`Boneject.MelonLoader.Attributes.OnInitializeAttribute`). An example is shown below:
 ```csharp
