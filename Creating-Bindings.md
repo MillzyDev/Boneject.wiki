@@ -6,70 +6,35 @@ Both can be used for the same purpose, the difference is that modules are their 
 
 Both Ninject and Boneject provide ways of binding services and dependencies.
 
-# Scopes
-## Ninject
+# Extensions to Binding
+Boneject adds some extensions to make creating bindings easier and also support MonoBehaviours.
 
-### Transient Scope (Default)
-A new instance of your service will be created for every class that requests it.
+### `BindInterfacesTo<T>()` and `BindInterfacesTo(Typee)`
+Binds your service to all of it's interfaces.
 
-### Singleton Scope
-Only one instance of your service will be created and re-used for every class that requests it.
-
-### Thread Scope
-Only one instance of your class will be created per thread and re-used for every class that requests it on said thread/
-
-# Bindings
-## Ninject
-### Bind<TService>()
-Starts the creation of a binding. Nothing special.
-
-## Boneject
-### BindInterfacesTo<TService>()
-Binds your service to all of it's interfaces. Say your service implements IService1 and IService2, this does the equivalent of:
-```csharp
-Bind(typeof(IService1), typeof(IService2).To<TService>();
-```
-
-### BindInterfacesAndSelfTo<TService>()
+### `BindInterfacesAndSelfTo<T>()` and `BindInterfacesAndSelfTo(Type)`
 Similar to the one above, but it also includes your own type. So its like doing `Bind<TService>().ToSelf()` as well.
-```csharp
-Bind(typeof(IService1), typeof(IService2), typeof(TService)).To<TService>();
-```
 
-### BindConstant<TService>(TService instance)
+### `BindConstant<T>(T constant)` and `BindConstant(object constant)`
 Same as doing:
 ```csharp
-Bind<TService>().ToConstant(instance);
+Bind<T>().ToConstant(t);
 ```
 
-### BindConstants(params object[] constants)
-Binds all constants listed in the Singleton Scope. Think of it like:
-```csharp
-foreach (var constant in constants)
-{
-    Bind(constant.GetType()).ToConstant(constant).InSingletonScope();
-}
-```
+### `BindConstants(params object[])`
+Binds all constants listed to themselves in the Singleton Scope.
 
-# Unity Bindings (Boneject)
-You cannot construct unity components, so binding them is not as trivial. Boneject provides ways of injecting into unity components, usually MonoBehaviours.
+### `BindConstantsInScope(Func<IContext, object>, params object[])
+Binds all constants listed to themseles in the specified scope.
 
-### BindComponentOnNewGameObject<T>()
-Creates a new game object, adds and disables the components, injects into the component, binds the component instance, re-enables the component and then returns the binding. 
+## Unity Bindings (Boneject)
+You cannot construct MonoBehaviours, so binding them is not as trivial. Boneject provides ways of injecting into your MonoBehaviours.
 
-The flow of events on the component will look like this:
-1. Default Constructor - Component is added
-2. Awake()
-3. OnDisable() - Component is disabled.
-4. Method Injection - Component instance is injected into.
-5. Property Injection
-6. OnEnable() - Component is re-enabled.
-7. Start()
-8. Update()
-... etc.
+### `BindMonoBehaviourOnNewGameObject<T>()` and `BindMonoBehaviourOnNewGameObject(Type)`
+Creates a new GameObject, adds your MonoBehaviour to it and injects into it.
 
-### BindComponentOnNewGameObject<T>(out GameObject gameObject)
-Same as above, except you can get the game object that your component was added to.
+### `BindMonoBehaviourOnNewGameObject<T>(out GameObject)` and `BindMonoBehaviourOnNewGameObject(Type, out GameObject)`
+Same as above, but also outs the GameObject create.
 
-### BindComponentOnExistingGameObject<T>(GameObject gameObject)
-Same as above, except your component is added onto an existing game object, rather than creating a new one.
+### `BindMonoBehaviourOnGameObject<T>(GameObject)` and `BindMonoBehaviourOnNewGameObject(Type type, GameObject)`
+Similar to the above ones, but on an existing GameObject.
