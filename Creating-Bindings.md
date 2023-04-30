@@ -9,7 +9,7 @@ Both Ninject and Boneject provide ways of binding services and dependencies.
 # Extensions to Binding
 Boneject adds some extensions to make creating bindings easier and also support MonoBehaviours.
 
-### `BindInterfacesTo<T>()` and `BindInterfacesTo(Typee)`
+### `BindInterfacesTo<T>()` and `BindInterfacesTo(Type)`
 Binds your service to all of it's interfaces.
 
 ### `BindInterfacesAndSelfTo<T>()` and `BindInterfacesAndSelfTo(Type)`
