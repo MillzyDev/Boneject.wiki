@@ -12,7 +12,7 @@ Boneject manages the creation of scene-based Ninject Kernels, where it exposes c
 No. It doesnt load mods.
 
 #### Is Boneject a replacement for Harmony Patches?
-Yes and no. It can be used in some places where you would use a Harmony Patch, but Harmony Patches still have their uses.
+Yes and no. It can be used in some places where you could use a Harmony Patch, but Harmony Patches still have their uses.
 
 #### What is a Dependency Injection?
 Dependency Injection is a design pattern in which objects recieve other objects that they depend on. It ensures that an object that depends on a service should not need to know how to retrieve or construct that service. This leads to programs that utilise it being [loosely coupled](https://en.wikipedia.org/wiki/Loose_coupling).
