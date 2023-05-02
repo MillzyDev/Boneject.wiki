@@ -6,62 +6,51 @@ Contexts are flags used to signify where you want your module/instructions to be
 ### App
 Loaded at `OnLateInitializeMelon()`, it is used for adding dependencies to the base kernel, which is subsequently used for creating all other kernels. Any dependencies bound here will be available in every context following this.
 
-### Bonelab
-Loaded in every single base game level, excluding the Main Menu scenes and the Hub.
+### Loading
+Loaded in all loading screens between levels.
 
 #### Exposed Types:
-* BonelabGameControl
-* TODO
+* SLZ.UI.LoadingScreen
 
 ### Campaign
-Loaded in every single level that makes up the campaign excluding the Hub.
+Loaded in all campaign levels, exclusing the BONELAB Hub.
 
 #### Exposed Types:
-* BonelabInternalGameControl
-* TODO
 
-### Empty Ground
-No clue where this is.
-
-#### Exposed Types:
-* GameControl_EmptyGround
-* TODO
+* SLZ.Bonelab.BonelabInternalGameControl
+* SLZ.Rig.RigManager
+* SLZ.Bonelab.SaveFeatures
+* SLZ.SaveData.InventorySaveFilter
 
 ### Hub
-Loaded in the Hub level. Self explainatory.
+Loaded in the BONELAB Hub level.
 
-#### Exposed Types:
-* GameControl_Hub
-* TODO
-
-### Intro
-No clue either, probably towards the beginning.
-
-#### Exposed Types:
-* GameControl_intro
-* TODO
-
-### Loading
-Loaded in the loading screen between levels.
-
-#### Exposed Types:
-* LoadingScene
-
-### Player
-Loaded in in every single scene where an instance of the RigManager exists.
-
-#### Exposed Types:
-* RigManager
+#### Exposed Types
+* SLZ.Bonelab.GameControl_Hub
+* SLZ.Rig.RigManager
+* SLZ.Bonelab.Control_Player
+* SLZ.Bonelab.GauntletElevator
+* SLZ.SaveData.InventorySaveFilter
 
 ### Startup
-Loaded in the first main menu, before you finish the game.
+Loaded in the first Main Menu, before you finish the game.
 
-#### Exposed Types:
-* GameControl_startup
+#### Exposed Types
+* SLZ.Bonelab.GameControl_startup
+* SLZ.Bonelab.Control_Player
+* SLZ.VRMK.BodyVitals
+* SLZ.UI.LaserCursor
 
 ### VoidG114
-Loaded in the Void G11.4 level, probably.
+Loaded in the VoidG114 level.
 
-#### Exposed Types:
-* GameControl_VoidG114
+#### Exposed Types
+* SLZ.Bonelab.GameControl_VoidG114
+* SLZ.Rig.RigManager
+* SLZ.VRMK.BodyVitals
 
+### Player
+Loaded whenever the player's RigManager is started.
+
+#### Exposed Types
+* SLZ.Rig.RigManager
