@@ -40,7 +40,7 @@ You cannot construct MonoBehaviours, so binding them is not as trivial. Boneject
 Creates a new GameObject, adds your MonoBehaviour to it and injects into it.
 
 ---
-### `BindMonoBehaviourOnNewGameObject<T>(out GameObject)` and `BindMonoBehaviourOnNewGameObject(Type, out GameObject)`
+### `BindMonoBehaviourOnGameObject<T>(out GameObject)` and `BindMonoBehaviourOnNewGameObject(Type, out GameObject)`
 Same as above, but also outs the GameObject create.
 
 ---
